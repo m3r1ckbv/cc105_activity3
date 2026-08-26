@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'addTask.dart';
-
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
@@ -14,7 +12,8 @@ class _HomePageState extends State<HomePage> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-          title: const Text('Mini Task Tracker')
+          title: const Text('Mini Task Tracker'),
+          centerTitle: true,
         ),
       body: Center(
         child: Column(
