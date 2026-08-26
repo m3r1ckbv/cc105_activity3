@@ -1,16 +1,6 @@
 import 'package:flutter/material.dart';
 
-class Item {
-  const Item(this.id, this.title);
-  final int id;
-  final String title;
-}
-
-const items = [
-  Item(1, 'Buy groceries'),
-  Item(2, 'Finish CC105 assignment'),
-  Item(3, 'Call the dentist'),
-];
+import 'addTask.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -29,9 +19,13 @@ class _HomePageState extends State<HomePage> {
       body: Center(
         child: Column(
           children: [
-            
+
           ]
-        )
+        ),
+      ),
+      floatingActionButton: FloatingActionButton(
+        onPressed: () => Navigator.pushNamed(context, '/addTask'),
+        child: const Icon(Icons.add),
       ),
     );
   }

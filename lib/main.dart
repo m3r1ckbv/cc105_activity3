@@ -14,11 +14,11 @@ class MyApp extends StatelessWidget {
       theme: ThemeData(
         useMaterial3: true,
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.teal),
-      ),
+      ),  
       initialRoute: '/',
       routes: {
         '/': (context) => const HomePage(),
-        '/AddTask': (context) => const AddTask(),
+        '/addTask': (context) => const AddTask(),
       },
     );
   }
