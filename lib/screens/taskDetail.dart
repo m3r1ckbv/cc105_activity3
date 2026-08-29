@@ -17,7 +17,9 @@ class _TaskDetailState extends State<TaskDetail>{
       ),
       body: Center(
         child: Column(
-          
+          children: [
+            Text("damn man")
+          ],
         )
       )
 
