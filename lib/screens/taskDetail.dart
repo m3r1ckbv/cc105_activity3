@@ -15,7 +15,11 @@ class _TaskDetailState extends State<TaskDetail>{
         title: const Text("Task Detail"),
         centerTitle: true,
       ),
-      body: 
+      body: Center(
+        child: Column(
+          
+        )
+      )
 
     );
 
