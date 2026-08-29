@@ -1,7 +1,7 @@
 import 'package:cc105_activity3/screens/taskDetail.dart';
 import 'package:flutter/material.dart';
 
-const items = [
+var items = [
   TaskItem(1, 'Buy groceries'),
   TaskItem(2, 'Submit report'),
   TaskItem(3, 'Call client'),
@@ -33,11 +33,8 @@ class _AddTaskState extends State<AddTask>{
                   SizedBox(
                     width: double.infinity,
                     child: ElevatedButton(
-                      onPressed: () async {
-                        final result = await Navigator.push(context,
-                          MaterialPageRoute(builder: (context) => TaskDetail(task: items[index])),
-                        );
-                        print('User picked: $result');
+                      onPressed: () {
+                        Navigator.pop(context, items[index]);
                       },
                       child: Text(items[index].title),
                     ),

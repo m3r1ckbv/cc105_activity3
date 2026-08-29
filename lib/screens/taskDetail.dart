@@ -1,17 +1,13 @@
 import 'package:flutter/material.dart';
 
+import '../screens/updateStatus.dart';
+
 class TaskItem {
-  const TaskItem(this.id, this.title);
+  TaskItem(this.id, this.title, {this.status = "Pending"});
   final int id;
   final String title;
+  String status;
 }
-
-const items = [
-  TaskItem(1, 'Buy groceries'),
-  TaskItem(2, 'Submit report'),
-  TaskItem(3, 'Call client'),
-  TaskItem(4, 'Review PR'),
-];
 
 class TaskDetail extends StatefulWidget {
   final TaskItem task;
@@ -20,16 +16,15 @@ class TaskDetail extends StatefulWidget {
 
   @override
   State<TaskDetail> createState() => _TaskDetailState();
-} String status = "Pending";
+}
 
-class _TaskDetailState extends State<TaskDetail>{
+String status = "Pending";
+
+class _TaskDetailState extends State<TaskDetail> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text("Task Detail"),
-        centerTitle: true,
-      ),
+      appBar: AppBar(title: const Text("Task Detail"), centerTitle: true),
       body: Column(
         children: [
           ListTile(
@@ -39,17 +34,33 @@ class _TaskDetailState extends State<TaskDetail>{
             ),
             subtitle: Text("Status: $status"),
           ),
-          ElevatedButton(
-            onPressed: () {
-              Navigator.pushNamed(context, 'done');
-            },
-            child: const Text("Mark as Done"),
+          Container(
+            margin: EdgeInsets.all(10),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                ElevatedButton(
+                  onPressed: () async {
+                    final result = await Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => UpdateStatus(widget.task.title),
+                      ),
+                    );
+                    if (result != null) {
+                      setState(() {
+                        widget.task.status = result;
+                      });
+                      Navigator.pop(context, result);
+                    }
+                  },
+                  child: const Text("Update Status"),
+                ),
+              ],
+            ),
           ),
         ],
       ),
-
     );
-
   }
-
 }
